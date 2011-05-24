@@ -11,7 +11,8 @@ What can it be used for?
 1. For compiler developers: reducing compiler bug test cases.
 2. Finding the source of ambiguous or misleading compiler error messages (e.g. errors with the file/line information pointing inside Phobos)
 3. Alternative unit test code coverage (DustMite can remove all code that does not affect the execution of your unit tests - see below).
-4. Similarly, if you have complete test coverage, it can be used for reducing the source tree to a minimal tree which includes support for only the tested features.
+4. Similarly, if you have complete test coverage, it can be used for reducing the source tree to a minimal tree which includes support for only enabled unittests.
+   This can be used to create a version of a program or library with a test-defined subset of features.
 5. It can be easily adapted to work with other languages and file formats.
 
 How is it better than Tigris Delta?
