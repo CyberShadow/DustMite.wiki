@@ -34,7 +34,7 @@ How to use it?
    * Example: `dmd test.d 2>&1 | grep -qF "Assertion failed"`
    * Your command will be ran from inside the testing directory. You should use relative paths to the files that are being reduced.
    * It is recommended that your test command doesn't print anything to neither stdout nor stderr - this will break the progress indicator.
-   * For non-trivial tests, you may place the commands in a shell script.
+   * For non-trivial tests, you may want to place the commands in a shell script.
 2. Copy all the files that dustmite is to minimize in a new directory.
 3. If you'd like to test your condition command at this point, don't forget to clean up temporary files afterwards.  
    DustMite will try to reduce *all* files from the specified directory, however at the moment it will not go further than simply trying to remove non-`.d` files.
