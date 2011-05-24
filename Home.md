@@ -1,1 +1,64 @@
-Welcome to the DustMite wiki!
+What is DustMite?
+=================
+
+DustMite is a tool which minimizes D source code. It was inspired by [Tigris Delta](http://delta.tigris.org/) and [a thread on digitalmars.D.learn](http://www.digitalmars.com/d/archives/digitalmars/D/learn/Want_to_help_DMD_bugfixing_Write_a_simple_utility._25718.html).
+
+DustMite will parse the source code into a simple hierarchy, and attempt to shrink it by deleting fragments iteratively, as long as the result satisfies a user-specified condition.
+
+What can it be used for?
+========================
+
+1. For compiler developers: reducing compiler bug test cases.
+2. Finding the source of ambiguous or misleading compiler error messages (e.g. errors with the file/line information pointing inside Phobos)
+3. Alternative unit test code coverage (DustMite can remove all code that does not affect the execution of your unit tests - see below).
+4. Similarly, if you have complete test coverage, it can be used for reducing the source tree to a minimal tree which includes support for only the tested features.
+5. It can be easily adapted to work with other languages and file formats.
+
+How is it better than Tigris Delta?
+===================================
+ 
+* Easy to use (takes only two arguments, no need to fiddle with levels, catches common user mistakes)
+* Native Windows support
+* Readable output (comments and indentation are preserved)
+* Native support for multiple files (accepts a path to an entire directory for input)
+* Written for D
+* Written in D
+* Not written in Perl
+* Can recognize constructs such as try/catch, function invariants (in/out/body)
+ 
+How to use it?
+==============
+ 
+1. Formulate a condition command, which should exit with a status code of 0 when DustMite is on the right track, and anything else otherwise.
+   * Example: `dmd test.d 2>&1 | grep -qF "Assertion failed"`
+   * Your command will be ran from inside the testing directory. You should use relative paths to the files that are being reduced.
+   * It is recommended that your test command doesn't print anything to neither stdout nor stderr - this will break the progress indicator.
+   * For non-trivial tests, you may place the commands in a shell script.
+2. Copy all the files that dustmite is to minimize in a new directory.
+3. If you'd like to test your condition command at this point, don't forget to clean up temporary files afterwards.  
+   DustMite will try to reduce *all* files from the specified directory, however at the moment it will not go further than simply trying to remove non-`.d` files.
+4. Run: `dustmite path/to/directory test-command`
+   * You may safely terminate DustMite at any point. The current-best results will be in `path/to/directory.reduced`.
+5. After running out of nodes to try to remove, dustmite will exit. The reduced tree will be in `path/to/directory.reduced`.
+ 
+How does it work?
+=================
+
+A DustMite run has the following general outline:
+
+1. Parse options and validate input.
+2. Load all files to memory, and parse `.d` files into a hierarchical data structure.
+   * The data structure is a tree, where each node has a head, a list of children, and a tail.
+   * `head` and `tail` are strings – slices over the original file.
+   * The top-most level of the hierarchy represents files. The second level represents top-level constructs in each file, etc. Files don't have a `head` or `tail`, only children.
+   * When traversing the tree in the order `head` - `children` - `tail`, all of the slices will cover the entire file, without any gaps or overlapping.
+3. "Test" the input data without any modifications. If the test command fails (exits with a non-zero status), abort.
+   * "Testing" means saving the current hierarchy to a temporary directory (`path/to/directory.test`), `chdir`-ing to it, and running the user-specified command.
+4. Repeat:
+   1. Start at "level" 0. The "level" is the current depth of the hierarchy at which DustMite tries to remove nodes.
+   2. With every node at the current level:
+      * If running the test without the node succeeds: 
+         1. Permanently remove the node from the hierarchy.
+         2. Save current hierarchy to `path/to/directory.reduced`
+   3. If there have been any nodes removed at this level, restart at level 0.
+   4. If we have reached the bottom of the tree, stop.
