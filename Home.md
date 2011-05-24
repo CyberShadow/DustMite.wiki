@@ -1,4 +1,4 @@
-What is DustMite?
+﻿What is DustMite?
 =================
 
 DustMite is a tool which minimizes D source code. It was inspired by [Tigris Delta](http://delta.tigris.org/) and [a thread on digitalmars.D.learn](http://www.digitalmars.com/d/archives/digitalmars/D/learn/Want_to_help_DMD_bugfixing_Write_a_simple_utility._25718.html).
@@ -35,7 +35,7 @@ How to use it?
    * Your command will be ran from inside the testing directory. You should use relative paths to the files that are being reduced.
    * It is recommended that your test command doesn't print anything to neither stdout nor stderr - this will break the progress indicator.
    * For non-trivial tests, you may want to place the commands in a shell script.
-2. Copy all the files that dustmite is to minimize in a new directory.
+2. Copy all the files that dustmite is to minimize to a new directory.
 3. If you'd like to test your condition command at this point, don't forget to clean up temporary files afterwards.  
    DustMite will try to reduce *all* files from the specified directory, however at the moment it will not go further than simply trying to remove non-`.d` files.
 4. Run: `dustmite path/to/directory test-command`
