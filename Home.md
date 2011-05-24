@@ -78,6 +78,7 @@ For example, you may not want DustMite to remove `unittest` blocks if you're tes
 Note that this option may not be straight-forward to use with D source code, since the D parser will place a language block's "declaration" and actual block in separate nodes (e.g. the keyword `unittest` will be in a sibling node to the `{ ... }` block).
 
 Alternatively, you may:
+
 * test the presence of the desired blocks in your test script using a combination of `grep` / `wc -l`
 * place unittests/etc. in a separate file outside of the input file set, then copy or concatenate it before testing
 
