@@ -62,3 +62,25 @@ A DustMite run has the following general outline:
          2. Save current hierarchy to `path/to/directory.reduced`
    3. If there have been any nodes removed at this level, restart at level 0.
    4. If we have reached the bottom of the tree, stop.
+   5. Otherwise, increment the level and repeat from 4.2.
+
+Advanced usage
+==============
+
+Selective minimization
+----------------------
+
+Selective minimization may be useful if don't want to remove certain blocks from the input, which would otherwise satisfy your test condition.  
+For example, you may not want DustMite to remove `unittest` blocks if you're testing for unit test coverage.
+
+`dustmite` has a `--noremove` option, which takes a regular expression. If a node's `head` or `tail` matches any of the specified regular expressions, DustMite will not attempt to remove the node or its ancestors and children.  
+Note that this option may not be straight-forward to use with D source code, since the D parser will place a language block's "declaration" and actual block in separate nodes (e.g. the keyword `unittest` will be in a sibling node to the `{ ... }` block).
+
+Alternatively, you may:
+* test the presence of the desired blocks in your test script using a combination of `grep` / `wc -l`
+* place unittests/etc. in a separate file outside of the input file set, then copy or concatenate it before testing
+
+Custom parsers
+--------------
+
+If you'd like to add support for a custom language or file format, see the `Entity` structure and the `loadFile` function from the `dsplit` module.
