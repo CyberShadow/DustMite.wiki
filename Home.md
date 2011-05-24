@@ -53,6 +53,7 @@ A DustMite run has the following general outline:
    * `head` and `tail` are strings – slices over the original file.
    * The top-most level of the hierarchy represents files. The second level represents top-level constructs in each file, etc. Files don't have a `head` or `tail`, only children.
    * When traversing the tree in the order `head` - `children` - `tail`, all of the slices will cover the entire file, without any gaps or overlapping.
+   * The basic idea of parsing D source code is simple: `}` and `;` are block-terminators.
 3. "Test" the input data without any modifications. If the test command fails (exits with a non-zero status), abort.
    * "Testing" means saving the current hierarchy to a temporary directory (`path/to/directory.test`), `chdir`-ing to it, and running the user-specified command.
 4. Repeat:
