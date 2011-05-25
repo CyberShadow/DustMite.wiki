@@ -69,6 +69,13 @@ A DustMite run has the following general outline:
 Advanced usage
 ==============
 
+Intermediate results
+--------------------
+
+You can preview intermediate results by peeking inside `path/to/directory.reduced`.
+You should have no problems on *nix, but on Windows entering the directory may cause DustMite to crash when it tries to overwrite the files.
+Therefore, on Windows you should pause DustMite by pressing the Pause button before peeking inside the result directory. You can resume DustMite again by pressing Space.
+
 Command-line options
 --------------------
 
