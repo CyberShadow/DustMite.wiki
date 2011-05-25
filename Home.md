@@ -69,6 +69,11 @@ A DustMite run has the following general outline:
 Advanced usage
 ==============
 
+Command-line options
+--------------------
+
+DustMite has a few command-line options. Run `dustmite` without any arguments to see them.
+
 Selective minimization
 ----------------------
 
