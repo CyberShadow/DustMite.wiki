@@ -57,14 +57,14 @@ A DustMite run has the following general outline:
 3. "Test" the input data without any modifications. If the test command fails (exits with a non-zero status), abort.
    * "Testing" means saving the current hierarchy to a temporary directory (`path/to/directory.test`), `chdir`-ing to it, and running the user-specified command.
 4. Repeat:
-   1. Start at "level" 0. The "level" is the current depth of the hierarchy at which DustMite tries to remove nodes.
-   2. With every node at the current level:
+   1. Start at "depth" 0. The "depth" is the current level of the hierarchy at which DustMite tries to remove nodes.
+   2. With every node at the current depth:
       * If running the test without the node succeeds: 
          1. Permanently remove the node from the hierarchy.
          2. Save current hierarchy to `path/to/directory.reduced`
-   3. If there have been any nodes removed at this level, restart at level 0.
+   3. If there have been any nodes removed at this depth, restart at depth 0.
    4. If we have reached the bottom of the tree, stop.
-   5. Otherwise, increment the level and repeat from 4.2.
+   5. Otherwise, increment the depth and repeat from 4.2.
 
 Advanced usage
 ==============
