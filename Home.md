@@ -90,7 +90,9 @@ For example, you may not want DustMite to remove `unittest` blocks if you're tes
 `dustmite` has a `--noremove` option, which takes a regular expression. If a node's `head` or `tail` matches any of the specified regular expressions, DustMite will not attempt to remove the node or its ancestors and children.  
 Note that this option may not be straight-forward to use with D source code, since the D parser will place a language block's "declaration" and actual block in separate nodes (e.g. the keyword `unittest` will be in a sibling node to the `{ ... }` block).
 
-If you need DustMite not to remove parts of the code that actually get executed at runtime, you can use DMD's `-cov` option in combination with DustMite's `--coverage` option to instruct DustMite not to remove certain lines.
+You can also surround code that is not to be removed around the magic words `DustMiteNoRemoveStart` and `DustMiteNoRemoveStop`. Note that if you place them in comments, you won't be able to use `--strip-comments`.
+
+If you need DustMite not to remove parts of the code that actually get executed at runtime, you can use DMD's `-cov` option in combination with DustMite's `--coverage` option to instruct DustMite not to remove covered lines.
 
 Alternatively, you may:
 
