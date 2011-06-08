@@ -4,7 +4,7 @@ Note: This script expects a core dump to be written to a 'core' file.
 See [ulimit](http://aplawrence.com/Linux/limit_core_files.html) for more information.
 
     #!/bin/sh
-    BINARY="test" #the generated binary to test
+    BINARY="test" #the binary to test
     SEGFUNC="_aaDelX" #the function where the segfault occurs (as in the gdb backtrace!)
     dmd test.d -of$BINARY 2>/dev/null #Your compile command
     
