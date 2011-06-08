@@ -25,7 +25,7 @@ fi
 ```
 ###Bash (alternative without core files)
 ```bash
-##!/bin/sh
+#!/bin/sh
 BINARY="test" #the generated binary to test
 SEGFUNC="D main ()" #the function where the segfault occurs (as in the gdb backtrace!)
 dmd test.d -of$BINARY 2>/dev/null #Your compile command
