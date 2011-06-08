@@ -23,4 +23,25 @@ else
     return 1
 fi
 ```
----
+###Bash (alternative without core files)
+```bash
+##!/bin/sh
+BINARY="test" #the generated binary to test
+SEGFUNC="D main ()" #the function where the segfault occurs (as in the gdb backtrace!)
+dmd test.d -of$BINARY 2>/dev/null #Your compile command
+
+OUTPUT=$(gdb --batch -ex 'run' -ex 'backtrace' ./$BINARY 2>&1)
+echo "$OUTPUT" | grep -q "Program received signal SIGSEGV, Segmentation fault." #Make sure there was a segfault
+if [ $? -eq 0 ]
+then
+    echo "$OUTPUT" | grep "#0"| grep -q " in $SEGFUNC"
+    if [ $? -eq 0 ]
+    then
+        return 0
+    else
+        return 1
+    fi
+else
+    return 1
+fi
+```
