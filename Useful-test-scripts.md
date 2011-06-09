@@ -46,7 +46,7 @@ else
 fi
 ```
 ##Running a command with a timeout
-###[Coreutils timeout command](http://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html)
+###Coreutils [timeout](http://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html) command
 Replace `testdir` with your test directory and `sleep 60` with your test command:
 ```bash
 dustmite testdir "timeout -k 30s 30s sleep 60"
