@@ -94,6 +94,8 @@ A fully-minimized test case shouldn't depend on the standard library. To minimiz
 
 Alternatively, after copying Phobos to your project, remove the standard location from the compiler search path.
 
+You will also need to explicitly compile and link your local version of the Phobos sources - otherwise, the linker will use the version of the code from the pre-compiled static library. If you build your test case with a build tool, it should take care of this.
+
 Selective minimization
 ----------------------
 
