@@ -65,10 +65,10 @@ import std.process;
 extern(Windows) void SetErrorMode(int);
 enum : uint { SEM_FAILCRITICALERRORS = 1, SEM_NOGPFAULTERRORBOX = 2 }
 
-void main(string[] args)
+int main(string[] args)
 {
 	SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-	spawnvp(P_WAIT, args[1], args[1..$]);
+	return spawnvp(P_WAIT, args[1], args[1..$]);
 }
 ```
 
