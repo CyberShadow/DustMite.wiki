@@ -71,6 +71,11 @@ A DustMite run has the following general outline:
 Advanced usage
 ==============
 
+Windows is slow
+---------------
+
+Because process creation is comparatively much slower on Windows, a minimization will take a lot more time on Windows than on Unix-based operating systems. If possible, use an Unix-based OS to minimize large code bases.
+
 Intermediate results
 --------------------
 
