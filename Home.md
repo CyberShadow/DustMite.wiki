@@ -82,6 +82,18 @@ Command-line options
 
 DustMite has a few command-line options. Run `dustmite` without any arguments to see them.
 
+Minimizing the standard library
+-------------------------------
+
+A fully-minimized test case shouldn't depend on the standard library. To minimize Phobos along with the rest of your code, you can do something along the lines of:
+
+1. Copy the `std` directory to the input directory
+2. Rename it to `mystd`
+3. Search and replace `std.` with `mystd.` (in both Phobos and your code), e.g. with the following command:  
+   `find -name '*.d' | xargs sed -i 's/std\./mystd./g'`
+
+Alternatively, after copying Phobos to your project, remove the standard location from the compiler search path.
+
 Selective minimization
 ----------------------
 
