@@ -37,6 +37,7 @@ How to use it?
    * For non-trivial tests, you may want to place the commands in a shell script.
    * You can find some useful test script snippets [[here|Useful test scripts]].
 2. Copy all the files that dustmite is to minimize to a new directory.
+   * DustMite can minimize single files as well. _name_._ext_ will be treated like _name_/_name_._ext_.
 3. If you'd like to test your condition command at this point, don't forget to clean up temporary files afterwards.  
    DustMite will try to reduce *all* files from the specified directory, however at the moment it will not go further than simply trying to remove non-`.d` files.
 4. Run: `dustmite path/to/directory test-command`
