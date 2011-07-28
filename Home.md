@@ -5,6 +5,8 @@ DustMite is a tool which minimizes D source code. It was inspired by [Tigris Del
 
 DustMite will parse the source code into a simple hierarchy, and attempt to shrink it by deleting fragments iteratively, as long as the result satisfies a user-specified condition.
 
+Building DustMite from source is very simple, see [[Building DustMite]] for instructions.
+
 What can it be used for?
 ========================
 
