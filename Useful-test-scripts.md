@@ -59,6 +59,7 @@ dustmite testdir "timeout -k 30s 30s ./testscript.sh"
 
 ##Suppressing the standard "Program has stopped working" dialog on Windows
 The following D program will launch another program with the general protection fault error dialog disabled.
+
 ```d
 import std.process;
 
@@ -74,6 +75,7 @@ int main(string[] args)
 
 ##Suppressing DMD's "abnormal program termination" message box on Windows
 Run the following D program in the background. It's not a perfect solution (message boxes will steal focus for a fraction of a second), but it'll keep the reduction going.
+
 ```d
 import std.c.windows.windows;
 
