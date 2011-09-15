@@ -108,7 +108,9 @@ void main()
 ```
 
 ##Reducing OPTLINK's Message Box of Death
-The following D program will launch another command and return 0 if it encountered and closed an OPTLINK MBoD, and 1 otherwise.
+The following D program will launch another command and return 0 if it encountered and closed an OPTLINK MBoD, and 1 otherwise. Note that you need to pass the entire child command as the first argument.
+
+Caveat: this program will also detect and close OPTLINK message boxes not caused by the reduction process, which will result in a false positive and lead DustMite astray. If you plan to do any D development on the same machine during the reduction process, consider running the reduction in a separate Windows desktop (e.g. using [SysInternals Desktops](http://technet.microsoft.com/en-us/sysinternals/cc817881)).
 
 ```d
 import std.c.windows.windows;
