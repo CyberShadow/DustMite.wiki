@@ -15,12 +15,14 @@ What can it be used for?
 3. Alternative unit test code coverage (DustMite can remove all code that does not affect the execution of your unit tests - see below).
 4. Similarly, if you have complete test coverage, it can be used for reducing the source tree to a minimal tree which includes support for only enabled unittests.
    This can be used to create a version of a program or library with a test-defined subset of features.
-5. It can be easily adapted to work with other languages and file formats.
+5. The `--obfuscate` option can obfuscate your code's identifiers.
+6. It can be easily adapted to work with other languages and file formats.
 
 How is it better than Tigris Delta?
 ===================================
  
 * Easy to use (takes only two arguments, no need to fiddle with levels, catches common user mistakes)
+* Extra features
 * Native Windows support
 * Readable output (comments and indentation are preserved)
 * Native support for multiple files (accepts a path to an entire directory for input)
@@ -90,6 +92,11 @@ Command-line options
 
 DustMite has a few command-line options. Run `dustmite` without any arguments to see them.
 
+Useful test scripts
+-------------------
+
+You can find several test scripts for common tasks (e.g. timeouts, detecting specific segfaults) on [[this page|Useful test scripts]].
+
 Minimizing the standard library
 -------------------------------
 
@@ -119,6 +126,13 @@ Alternatively, you may:
 
 * test the presence of the desired blocks in your test script using a combination of `grep` / `wc -l`
 * place unittests/etc. in a separate file outside of the input file set, then copy or concatenate it before testing
+
+Obfuscation
+-----------
+
+DustMite can obfuscate your program if you pass the `--obfuscate` switch. In this mode, DustMite will collect a list of words in the program, and attempt to substitute each in turn with incremental or randomly-generated ones.
+
+By default, DustMite will generate substitutions in lexicographical order. If you need to preserve identifier lengths (e.g. when reducing linker problems), use the `--keep-length` switch.
 
 Custom parsers
 --------------
