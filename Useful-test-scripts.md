@@ -45,6 +45,17 @@ else
     return 1
 fi
 ```
+##Detecting a segfault in dmd itself
+```bash
+#!/bin/sh
+
+# arguments to dmd
+DMDARGS="-debug -g ..."
+
+OUTPUT=$(gdb --batch -ex "run $DMDARGS" -ex 'bt 30' dmd 2>&1)
+echo "$OUTPUT" | egrep -q "in dwarf_typidx .+ at backend/dwarf\.c" # adapt for your needs, use fgrep if you don't need regexps
+return $?
+```
 ##Running commands with a timeout
 ###Coreutils [timeout](http://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html) command
 Replace `testdir` with your test directory and `sleep 60` with your test command:
