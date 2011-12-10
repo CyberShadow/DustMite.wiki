@@ -47,7 +47,16 @@ How to use it?
 4. Run: `dustmite path/to/directory test-command`
    * You may safely terminate DustMite at any point. The current-best results will be in `path/to/directory.reduced`.
 5. After running out of nodes to try to remove, dustmite will exit. The reduced tree will be in `path/to/directory.reduced`.
- 
+
+Troubleshooting
+---------------
+
+### Initial test fails
+The command you specified returned a non-zero status for the input data set. DustMite can't know which reductions are helpful if it can't start with a known good state.
+
+### Result directory already exists
+The directory <inputpath>.reduced exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
+
 How does it work?
 =================
 
