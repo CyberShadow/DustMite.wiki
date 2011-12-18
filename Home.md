@@ -144,11 +144,13 @@ Ordered minimization
 
 Combine several `dustmite` calls with selective minimization (e.g. different `--noremove` parameters) to control the order of minimization. Example:
 
-    # Reduce everything outside the gtkd package
-    dustmite testdir ../testscript --noremove "^gtkd/.*\.d$"
-    # Now reduce everything else
-    dustmite testdir.reduced ../testscript
-    # Final result is now in testdir.reduced.reduced
+```bash
+# Reduce everything outside the gtkd package
+dustmite testdir ../testscript --noremove "^gtkd/.*\.d$"
+# Now reduce everything else
+dustmite testdir.reduced ../testscript
+# Final result is now in testdir.reduced.reduced
+```
 
 Obfuscation
 -----------
