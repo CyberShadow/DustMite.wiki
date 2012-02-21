@@ -57,6 +57,9 @@ The command you specified returned a non-zero status for the input data set. Dus
 ### Result directory already exists
 The directory <inputpath>.reduced exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
 
+### Error while rmdir-ing
+DustMite couldn't clean up a temporary directory. This can happen on Windows if the directory or one of its files is opened by another process, e.g. a file manager or an antivirus program. DustMite will automatically retry in a second; if the problem doesn't go away, try using Process Explorer to find the process keeping an open handle to the specified file / directory.
+
 How does it work?
 =================
 
@@ -93,8 +96,7 @@ Intermediate results
 --------------------
 
 You can preview intermediate results by peeking inside `path/to/directory.reduced`.
-You should have no problems on *nix, but on Windows entering the directory may cause DustMite to crash when it tries to overwrite the files.
-Therefore, on Windows you should pause DustMite by pressing the Pause button on your keyboard before peeking inside the result directory. You can resume DustMite again by pressing any key.
+You should have no problems on *nix, but on Windows entering the directory may cause DustMite to pause, since it may not be able to clean up the directory when overwriting the files. DustMite will keep retrying automatically, and will resume once you leave the  directory.
 
 Command-line options
 --------------------
