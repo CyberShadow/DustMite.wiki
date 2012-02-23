@@ -72,17 +72,11 @@ A DustMite run has the following general outline:
    * The top-most level of the hierarchy represents files. The second level represents top-level constructs in each file, etc. Files don't have a `head` or `tail`, only children.
    * When traversing the tree in the order `head` - `children` - `tail`, all of the slices will cover the entire file, without any gaps or overlapping.
    * The basic idea of parsing D source code is simple: `}` and `;` are block-terminators.
-3. "Test" the input data without any modifications. If the test command fails (exits with a non-zero status), abort.
+3. Optimize the tree. Currently, this is done by rearranging all children into a binary tree.
+4. "Test" the input data without any modifications. If the test command fails (exits with a non-zero status), abort.
    * "Testing" means saving the current hierarchy to a temporary directory (`path/to/directory.test`), `chdir`-ing to it, and running the user-specified command.
-4. Repeat:
-   1. Start at "depth" 0. The "depth" is the current level of the hierarchy at which DustMite tries to remove nodes.
-   2. With every node at the current depth:
-      * If running the test without the node succeeds: 
-         1. Permanently remove the node from the hierarchy.
-         2. Save current hierarchy to `path/to/directory.reduced`
-   3. If there have been any nodes removed at this depth, restart at depth 0.
-   4. If we have reached the bottom of the tree, stop.
-   5. Otherwise, increment the depth and repeat from 4.2.
+5. Iteratively attempt to remove subtrees of the data. If the test command succeeds after removing a subtree, the subtree is removed permanently and the process continues.
+6. When DustMite can't find a node to remove that doesn't cause the test command to fail, it considers the reduction complete.
 
 Advanced usage
 ==============
