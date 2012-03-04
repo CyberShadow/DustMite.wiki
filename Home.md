@@ -69,7 +69,7 @@ A DustMite run has the following general outline:
 2. Load all files to memory, and parse `.d` files into a hierarchical data structure.
    * The data structure is a tree, where each node has a head, a list of children, and a tail.
    * `head` and `tail` are strings – slices over the original file.
-   * The top-most level of the hierarchy represents files. The second level represents top-level constructs in each file, etc. Files don't have a `head` or `tail`, only children.
+   * The top-most level of the hierarchy represents files. The second level represents top-level constructs in each file, etc. Files don't have a `head` or `tail`, only the filename and children.
    * When traversing the tree in the order `head` - `children` - `tail`, all of the slices will cover the entire file, without any gaps or overlapping.
    * The basic idea of parsing D source code is simple: `}` and `;` are block-terminators.
 3. Optimize the tree. Currently, this is done by rearranging all children into a binary tree.
@@ -84,18 +84,20 @@ Advanced usage
 Windows is slow
 ---------------
 
-Because process creation is comparatively much slower on Windows, a minimization will take a lot more time on Windows than on Unix-based operating systems. If possible, use an Unix-based OS to minimize large code bases.
+Because process creation is comparatively much slower on Windows, a minimization will take a lot more time on Windows than on Unix-based operating systems.
+If possible, use an Unix-based OS to minimize large code bases.
 
 Intermediate results
 --------------------
 
 You can preview intermediate results by peeking inside `path/to/directory.reduced`.
-You should have no problems on *nix, but on Windows entering the directory may cause DustMite to pause, since it may not be able to clean up the directory when overwriting the files. DustMite will keep retrying automatically, and will resume once you leave the  directory.
+You should have no problems on *nix, but on Windows entering the directory may cause DustMite to pause, since it may not be able to clean up the directory when overwriting the files.
+DustMite will keep retrying automatically, and will resume once you leave the directory.
 
 Command-line options
 --------------------
 
-DustMite has a few command-line options. Run `dustmite` without any arguments to see them.
+DustMite has a few command-line options. Run `dustmite --help` to see them.
 
 Useful test scripts
 -------------------
@@ -120,11 +122,9 @@ Selective minimization
 Selective minimization may be useful if don't want to remove certain blocks from the input, which would otherwise satisfy your test condition.  
 For example, you may not want DustMite to remove `unittest` blocks if you're testing for unit test coverage.
 
-`dustmite` has a `--noremove` option, which takes a regular expression. If a node's `head` or `tail` matches any of the specified regular expressions, DustMite will not attempt to remove the node or its ancestors and children.
+`dustmite` has a `--noremove` option, which takes a regular expression. DustMite will not remove nodes whose `head` or `tail` is covered by any of the specified regular expressions.
 
 `--noremove` also applies to file names. File names are the files' paths relative from the root of the test directory, and use forward slashes as directory separators on all platforms.
-
-Note that this option may not be straight-forward to use with D source code, since the D parser will place a language block's "declaration" and actual block in separate nodes (e.g. the keyword `unittest` will be in a sibling node to the `{ ... }` block).
 
 You can also surround code that is not to be removed around the magic words `DustMiteNoRemoveStart` and `DustMiteNoRemoveStop`. Note that if you place them in comments, you won't be able to use `--strip-comments`.
 
