@@ -1,3 +1,6 @@
+Suppressing the standard "Program has stopped working" dialog on Windows
+========================================================================
+
 The following D program will launch another program with the general protection fault error dialog disabled.
 
 ```d

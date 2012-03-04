@@ -1,3 +1,6 @@
+Suppressing DMD's "abnormal program termination" message box on Windows
+=======================================================================
+
 Run the following D program in the background. It's not a perfect solution (message boxes will steal focus for a fraction of a second), but it'll keep the reduction going.
 
 ```d
