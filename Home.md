@@ -48,6 +48,40 @@ How to use it?
    * You may safely terminate DustMite at any point. The current-best results will be in `path/to/directory.reduced`.
 5. After running out of nodes to try to remove, dustmite will exit. The reduced tree will be in `path/to/directory.reduced`.
 
+Linux example
+-------------
+
+Example: internal compiler error while compiling your program.
+
+    ~/myproject $ ls
+    main.d
+    ~/myproject $ dmd main.d
+    Internal error: e2ir.c 683
+
+Step 1: Formulate a test command (see above for details)
+
+    ~/myproject $ dmd main.d 2>&1 | grep -qF "Internal error"
+    ~/myproject $ echo $?
+    0
+
+Step 2: Prepare the file set to minimize (see above if you only need to reduce a single file)
+
+    ~/myproject $ find -name '*.o' -delete
+    # -- OR --
+    ~/myproject $ cd ..
+    ~ $ mkdir myproject-clean
+    ~ $ cp myproject/*.d myproject-clean/
+
+Step 3: Run DustMite
+
+    ~ $ dustmite myproject 'dmd main.d 2>&1 | grep -qF "Internal error"'
+    None => Yes
+    ############### ITERATION 0 ################
+    ( ... )
+    Done in 1 sec and 728 ms; reduced version is in myproject.reduced
+    ~ $ ls myproject.reduced/
+    main.d
+
 Troubleshooting
 ---------------
 
