@@ -89,7 +89,7 @@ Troubleshooting
 The command you specified returned a non-zero status for the input data set. DustMite can't know which reductions are helpful if it can't start with a known good state.
 
 ### Result directory already exists
-The directory <inputpath>.reduced exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
+The directory `<inputpath>.reduced` exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
 
 ### Error while rmdir-ing
 DustMite couldn't clean up a temporary directory. This can happen on Windows if the directory or one of its files is opened by another process, e.g. a file manager or an antivirus program. DustMite will automatically retry in a second; if the problem doesn't go away, try using Process Explorer to find the process keeping an open handle to the specified file / directory.
@@ -148,7 +148,7 @@ A fully-minimized test case shouldn't depend on the standard library. To minimiz
 3. Search and replace `std.` with `mystd.` (in both Phobos and your code)
    * Example command: `find . -name '*.d' | xargs perl -pi -e 's/\bstd\./mystd./g'`
 
-Alternatively, after copying Phobos to your project, remove the standard location from the compiler search path. You will also need to explicitly compile and link your local version of the Phobos sources together with your code - otherwise, the linker will use the version of the code from the pre-compiled static library. If you build your test case with a build tool, it should take care of this.
+Alternatively, after copying Phobos to your project, remove the standard location from the compiler search path. You will also need to explicitly compile and link your local version of the Phobos sources together with your code - otherwise, the linker will use the version of the code from the pre-compiled static library (`phobos.lib` / `libphobos.a`). If you build your test case with a build tool, it should take care of this - but watch out for default package exclusion options.
 
 Selective minimization
 ----------------------
