@@ -48,23 +48,41 @@ How to use it?
    * You may safely terminate DustMite at any point. The current-best results will be in `path/to/directory.reduced`.
 5. After running out of nodes to try to remove, dustmite will exit. The reduced tree will be in `path/to/directory.reduced`.
 
-Linux example
--------------
+Tutorial
+--------
 
-Example: internal compiler error while compiling your program.
+This tutorial is merely a more wordy / less inclusive version of the above, with examples. See the above section for a more technical reference; this section is only meant to make DustMite more easily approachable.
+
+### Example: internal compiler error while compiling your program.
+
+For our example, let's look at a single-file project that causes an ICE (internal compiler error) when we attempt to compile it. Many real-life cases consist of multi-module projects; the procedure is generally the same, except you'll probably be using a build tool instead of calling the compiler directly.
+
+We can see the files (well, file) that comprise our project, and the problem we are trying to reduce in the following example shell transcript:
 
     ~/myproject $ ls
     main.d
     ~/myproject $ dmd main.d
     Internal error: e2ir.c 683
 
-Step 1: Formulate a test command (see above for details)
+### Step 1: Formulate a test command
+
+We need to formulate a command that DustMite will use. This command needs to test for the presence of the problem in a variation of our project's code base. The exit code of the command determines the result: a zero exit code communicates that the problem still exists, while a non-zero exit code indicates that the problem does not occur in the given codebase.
+
+For our example, we will be running the compiler, redirecting its output, and grepping it for the presence of our particular error message. grep will return a status of 0 if the sought string is encountered in its input,(hich is the redirected compiler output.
 
     ~/myproject $ dmd main.d 2>&1 | grep -qF "Internal error"
     ~/myproject $ echo $?
     0
 
-Step 2: Prepare the file set to minimize (see above if you only need to reduce a single file)
+The entire test command is: `dmd main.d 2>&1 | grep -qF "Internal error"`. If your test command gets unwieldy, feel free to put it in a shell script, and pass the path to the script to DustMite.
+
+Note that DustMite will first chdir to a temporary, test directory, so any paths in your test command should be relative to your codebase's root (as seen above). It's OK if the test command leaves behind temporary/intermediary files.
+
+### Step 2: Prepare the file set to minimize
+
+We should create a copy of our codebase for Dustmite to work with. DustMite doesn't know what to do with intermediate files, binaries, VCS files, and other files that are irrelevant to reproducing our problem. They will only slow down the reduction process, thus we should make a copy of our codebase with only the bare minimum files required to reproduce the problem present.
+
+You don't need to perform this step if your project directory is already "clean", and has no unnecessary files.
 
     ~/myproject $ find -name '*.o' -delete
     # -- OR --
@@ -72,15 +90,19 @@ Step 2: Prepare the file set to minimize (see above if you only need to reduce a
     ~ $ mkdir myproject-clean
     ~ $ cp myproject/*.d myproject-clean/
 
-Step 3: Run DustMite
+### Step 3: Run DustMite
 
-    ~ $ dustmite myproject 'dmd main.d 2>&1 | grep -qF "Internal error"'
+It's time to call DustMite, and tell it where the files to reduce are, and which command it should use to check if it's on the right track. Those would be the first and second parameters to `dustmite`, respectively.
+
+    ~ $ dustmite myproject-clean 'dmd main.d 2>&1 | grep -qF "Internal error"'
     None => Yes
     ############### ITERATION 0 ################
     ( ... )
-    Done in 1 sec and 728 ms; reduced version is in myproject.reduced
-    ~ $ ls myproject.reduced/
+    Done in 1 sec and 728 ms; reduced version is in myproject-clean.reduced
+    ~ $ ls myproject-clean.reduced/
     main.d
+
+As the output tells us, a minimal version of our codebase (which still exhibits the problem tested for by our test command) can be found in *input-directory*.reduced.
 
 Troubleshooting
 ---------------
