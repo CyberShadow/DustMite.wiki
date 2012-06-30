@@ -48,8 +48,8 @@ How to use it?
    * You may safely terminate DustMite at any point. The current-best results will be in `path/to/directory.reduced`.
 5. After running out of nodes to try to remove, dustmite will exit. The reduced tree will be in `path/to/directory.reduced`.
 
-Tutorial
---------
+<a id="tutorial"/>Tutorial
+--------------------------
 
 This tutorial is merely a more wordy / less inclusive version of the above, with examples. See the above section for a more technical reference; this section is only meant to make DustMite more easily approachable.
 
