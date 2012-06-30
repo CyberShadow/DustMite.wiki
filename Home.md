@@ -68,7 +68,7 @@ We can see the files (well, file) that comprise our project, and the problem we 
 
 We need to formulate a command that DustMite will use. This command needs to test for the presence of the problem in a variation of our project's code base. The exit code of the command determines the result: a zero exit code communicates that the problem still exists, while a non-zero exit code indicates that the problem does not occur in the given codebase.
 
-For our example, we will be running the compiler, redirecting its output, and grepping it for the presence of our particular error message. grep will return a status of 0 if the sought string is encountered in its input,(hich is the redirected compiler output.
+For our example, we will be running the compiler, redirecting its output, and grepping it for the presence of our particular error message. grep will return a status of 0 if the sought string is encountered in its input, which is the redirected compiler output.
 
     ~/myproject $ dmd main.d 2>&1 | grep -qF "Internal error"
     ~/myproject $ echo $?
