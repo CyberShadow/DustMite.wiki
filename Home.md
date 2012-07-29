@@ -80,6 +80,8 @@ Note that DustMite will first chdir to a temporary, test directory, so any paths
 
 If your test command gets unwieldy, feel free to put it in a shell script, and pass the path to the script to DustMite. Since the test script isn't part of the minimized codebase, you shouldn't put it in the same directory as your source files. Consider placing it in the parent directory - the same directory containing `myproject`. Then, the test command you'll need to past to DustMite would be `../my-test-script.sh` (`..` because it will be ran from inside the temporary test directory).
 
+You can find some example test scripts for common tasks [[here|Useful test scripts]].
+
 ### Step 2: Prepare the file set to minimize
 
 We should create a copy of our codebase for Dustmite to work with. DustMite doesn't know what to do with intermediate files, binaries, VCS files, and other files that are irrelevant to reproducing our problem. They will only slow down the reduction process, thus we should make a copy of our codebase with only the bare minimum files required to reproduce the problem present.
