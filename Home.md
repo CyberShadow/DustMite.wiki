@@ -116,6 +116,11 @@ The directory `<inputpath>.reduced` exists, probably from a previous DustMite ru
 ### Error while rmdir-ing
 DustMite couldn't clean up a temporary directory. This can happen on Windows if the directory or one of its files is opened by another process, e.g. a file manager or an antivirus program. DustMite will automatically retry in a second; if the problem doesn't go away, try using Process Explorer to find the process keeping an open handle to the specified file / directory.
 
+### "Permission denied" on POSIX systems
+DustMite does not preserve file permissions. If the codebase you are trying to reduce needs to contain executable files, you need to add a `chmod` to your test script/command.
+
+Note that DustMite currently does not support reducing the contents of any file types that require executable permissions (e.g. shell scripts), so there should rarely be a reason to include executable files in the reduced codebase. If the file in question is the test script you've written for DustMite, consider placing it directly outside the directory, and calling it using `../my-test-script.sh`.
+
 How does it work?
 =================
 
