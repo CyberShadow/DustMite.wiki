@@ -74,9 +74,11 @@ For our example, we will be running the compiler, redirecting its output, and gr
     ~/myproject $ echo $?
     0
 
-The entire test command is: `dmd main.d 2>&1 | grep -qF "Internal error"`. If your test command gets unwieldy, feel free to put it in a shell script, and pass the path to the script to DustMite.
+The entire test command for our example is: `dmd main.d 2>&1 | grep -qF "Internal error"`.
 
 Note that DustMite will first chdir to a temporary, test directory, so any paths in your test command should be relative to your codebase's root (as seen above). It's OK if the test command leaves behind temporary/intermediary files.
+
+If your test command gets unwieldy, feel free to put it in a shell script, and pass the path to the script to DustMite. Since the test script isn't part of the minimized codebase, you shouldn't put it in the same directory as your source files. Consider placing it in the parent directory - the same directory containing `myproject`. Then, the test command you'll need to past to DustMite would be `../my-test-script.sh` (`..` because it will be ran from inside the temporary test directory).
 
 ### Step 2: Prepare the file set to minimize
 
