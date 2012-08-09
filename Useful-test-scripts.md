@@ -4,6 +4,7 @@ POSIX
 * [[Detecting a specific segfault]]
 * [[Detecting a segfault in DMD itself]]
 * [[Running commands with a timeout]]
+* [[Reducing a regression between two D versions]]
 
 Windows
 -------
