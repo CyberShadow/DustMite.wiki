@@ -117,7 +117,7 @@ The command you specified returned a non-zero status for the input data set. Dus
 ### Result directory already exists
 The directory `<inputpath>.reduced` exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
 
-### Error while rmdir-ing
+### Error while attempting to ..., retrying
 DustMite couldn't clean up a temporary directory. This can happen on Windows if the directory or one of its files is opened by another process, e.g. a file manager or an antivirus program. DustMite will automatically retry in a second; if the problem doesn't go away, try using Process Explorer to find the process keeping an open handle to the specified file / directory.
 
 ### "Permission denied" on POSIX systems
