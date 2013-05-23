@@ -125,6 +125,9 @@ DustMite does not preserve file permissions. If the codebase you are trying to r
 
 Note that DustMite currently does not support reducing the contents of any file types that require executable permissions (e.g. shell scripts), so there should rarely be a reason to include executable files in the reduced codebase. If the file in question is the test script you've written for DustMite, consider placing it directly outside the directory, and calling it using `../my-test-script.sh`.
 
+### Hangs or error message pop-ups during the reduction process
+Sometimes, DustMite may create a program that results in a crash or infinite loop during compilation or program execution. See the [[Useful test scripts]] page for information on how to deal with such situations.
+
 How does it work?
 =================
 
