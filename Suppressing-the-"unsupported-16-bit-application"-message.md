@@ -21,4 +21,4 @@ Or:
 
 This error message may pop up when DustMite attempts to compile/link an empty program, since OPTLINK indicates a successful link despite creating a broken .exe file.
 
-To get rid of it, add `-L/ENTRY:_main` to the compiler / build tool command-line. This will indicate a mandatory entry point (`_main`) to the linker, which will now fail with an empty program.
+To get rid of it, add `-L/ENTRY:_mainCRTStartup` to the compiler / build tool command-line. This will indicate a mandatory entry point (`_mainCRTStartup`) to the linker, which will now fail with an empty program.
