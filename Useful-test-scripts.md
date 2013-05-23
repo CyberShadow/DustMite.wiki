@@ -11,4 +11,5 @@ Windows
 
 * [[Suppressing the standard "Program has stopped working" dialog on Windows|Suppressing-Windows-crashes]]
 * [[Suppressing DMD's "abnormal program termination" message box on Windows|Suppressing-DMD-crashes]]
+* [[Suppressing the "Unsupported 16-Bit Application" message]]
 * [[Reducing OPTLINK's Message Box of Death]]
