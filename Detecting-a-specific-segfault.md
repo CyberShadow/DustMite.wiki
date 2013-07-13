@@ -22,6 +22,8 @@ else
     return 1
 fi
 ```
+If `grep -q "Segmentation fault"` doesn't work for you it's also possible to check the return value of `./$BINARY 2>&1` which should return 139 in case of a segfault.
+
 ###Bash (alternative without core files)
 ```bash
 #!/bin/sh
