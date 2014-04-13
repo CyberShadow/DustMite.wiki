@@ -5,5 +5,5 @@ However, the current DMD release, v2.054, [has a bug](http://d.puremagic.com/iss
 ```
 git clone https://github.com/CyberShadow/DustMite.git
 cd DustMite
-dmd dustmite.d dsplit.d
+dmd dustmite.d splitter.d
 ```
