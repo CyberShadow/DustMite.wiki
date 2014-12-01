@@ -116,6 +116,8 @@ Troubleshooting
 ### Initial test fails
 The command you specified returned a non-zero status for the input data set. DustMite can't know which reductions are helpful if it can't start with a known good state.
 
+Try running DustMite with the `--no-redirect` switch to see the output of the failing test command. This might reveal a useful error message which could indicate the source of the problem.
+
 ### Result directory already exists
 The directory `<inputpath>.reduced` exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
 
