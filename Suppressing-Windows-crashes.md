@@ -12,6 +12,6 @@ enum : uint { SEM_FAILCRITICALERRORS = 1, SEM_NOGPFAULTERRORBOX = 2 }
 int main(string[] args)
 {
 	SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-	return spawnvp(P_WAIT, args[1], args[1..$]);
+	return spawnProcess(args[1..$]).wait();
 }
 ```
