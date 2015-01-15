@@ -21,10 +21,10 @@ Or:
 
 This error message may pop up when DustMite attempts to compile/link an empty program, since OPTLINK indicates a successful link despite creating a broken .exe file.
 
-To get rid of it, add `-L/ENTRY:mainCRTStartup` to the compiler / build tool command-line. This will indicate a mandatory entry point (`mainCRTStartup`) to the linker, which will now fail with an empty program.
+To get rid of it, add `-L/ENTRY:_mainCRTStartup` to the compiler / build tool command-line. This will indicate a mandatory entry point (`mainCRTStartup`) to the linker, which will now fail with an empty program.
 
 Note: if you get:
 
-    OPTLINK : Error 180: No Match Found for Export/ENTRY -  : mainCRTStartup
+    OPTLINK : Error 180: No Match Found for Export/ENTRY -  : _mainCRTStartup
 
-Try `-L/ENTRY:_mainCRTStartup` instead (prepend an underscore to the entry point symbol name).
+Try `-L/ENTRY:mainCRTStartup` instead (remove the leading underscore from the entry point symbol name). See [issue 13984](https://issues.dlang.org/show_bug.cgi?id=13984).
