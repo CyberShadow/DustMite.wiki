@@ -37,7 +37,7 @@ How to use it?
 ==============
  
 1. Formulate a condition command, which should exit with a status code of 0 when DustMite is on the right track, and anything else otherwise.
-   * Example: `dmd test.d 2>&1 | grep -qF "Assertion failed"`
+   * Example: `dmd test.d 2>&1 | grep -qF "Assertion failed"` (make sure you didn't do `set -o pipefail`)
    * Your command will be ran from inside the testing directory. You should use relative paths to the files that are being reduced.
    * It is recommended that your test command doesn't print anything to neither stdout nor stderr - this will break the progress indicator.
    * For non-trivial tests, you may want to place the commands in a shell script.
