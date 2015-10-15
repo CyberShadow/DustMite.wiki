@@ -39,7 +39,7 @@ int main(string[] args)
 	});
 
 	thread.start();
-	system(args[1]);
+	spawnProcess(args[1..$]).wait();
 	done = true;
 	return optlinkCrashed ? 0 : 1;
 }
