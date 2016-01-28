@@ -1,7 +1,8 @@
 What is DustMite?
 =================
 
-DustMite is a tool which minimizes D source code. It was inspired by [Tigris Delta](http://delta.tigris.org/) and [a thread on digitalmars.D.learn](http://www.digitalmars.com/d/archives/digitalmars/D/learn/Want_to_help_DMD_bugfixing_Write_a_simple_utility._25718.html).
+DustMite is a tool for minimizing D source code. It was inspired by [Tigris Delta](http://delta.tigris.org/) and [a thread on digitalmars.D.learn](http://www.digitalmars.com/d/archives/digitalmars/D/learn/Want_to_help_DMD_bugfixing_Write_a_simple_utility._25718.html).
+Reducing C++ code also works [quite](https://github.com/CyberShadow/DustMite/issues/14#issuecomment-44059346) well via `--split *.{c,cpp,h,hpp}:d`.
 
 DustMite will parse the source code into a simple hierarchy, and attempt to shrink it by deleting fragments iteratively, as long as the result satisfies a user-specified condition.
 
