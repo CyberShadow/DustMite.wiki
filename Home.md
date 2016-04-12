@@ -167,6 +167,13 @@ You can preview intermediate results by peeking inside `path/to/directory.reduce
 You should have no problems on *nix, but on Windows entering the directory may cause DustMite to pause, since it may not be able to clean up the directory when overwriting the files.
 DustMite will keep retrying automatically, and will resume once you leave the directory.
 
+You can watch DustMite's progress in real time using a shell script such as the following:
+
+    #!/bin/sh
+    watch -cn 0.1 "zsh -c 'ls -al $1.reduced/**/*.d ; colordiff -ru $1.reduced $1.test'"
+
+If `src` contains the directory with the code being reduced and `src.test` / `src.reduced` are the test/result directories, invoke the script as `dustmite-watch src`.
+
 Command-line options
 --------------------
 
