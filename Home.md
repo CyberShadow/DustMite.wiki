@@ -185,7 +185,7 @@ A fully-minimized test case shouldn't depend on the standard library. To minimiz
 1. Copy the `std` directory to the input directory
 2. Rename it to `mystd` 
 3. Search and replace `std.` with `mystd.` (in both Phobos and your code)
-   * Example command: `find . -name '*.d' | xargs perl -pi -e 's/\bstd\./mystd./g'`
+   * Example command: `find . -name '*.d' | xargs perl -pi -e 's/\bstd([\.)])/mystd$1/g'`
 
 Alternatively, after copying Phobos to your project, remove the standard location from the compiler search path. You will also need to explicitly compile and link your local version of the Phobos sources together with your code - otherwise, the linker will use the version of the code from the pre-compiled static library (`phobos.lib` / `libphobos.a`). If you build your test case with a build tool, it should take care of this - but watch out for default package exclusion options.
 
