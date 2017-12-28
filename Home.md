@@ -119,6 +119,9 @@ The command you specified returned a non-zero status for the input data set. Dus
 
 Try running DustMite with the `--no-redirect` switch to see the output of the failing test command. This might reveal a useful error message which could indicate the source of the problem.
 
+### Reduced to empty set
+As above - the command you specified returned a zero status even for an empty directory. Common causes are commands which always return zero, or commands which incorrectly use absolute file names.
+
 ### Result directory already exists
 The directory `<inputpath>.reduced` exists, probably from a previous DustMite run. DustMite will exit to avoid overwriting a previous run's results. Delete the directory to start a fresh run.
 
