@@ -190,7 +190,7 @@ You can find several test scripts for common tasks (e.g. timeouts, detecting spe
 Minimizing the standard library
 -------------------------------
 
-A fully-minimized test case shouldn't depend on the standard library. There are a few ways to minimize Phobos along with the rest of your code.
+A fully-minimized test case for a compiler bug shouldn't depend on the standard library. There are a few ways to minimize Phobos along with the rest of your code.
 
 One way is to rename the entire Phobos package:
 
