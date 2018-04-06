@@ -180,6 +180,8 @@ You can watch DustMite's progress in real time using a shell script such as the 
 
 If `src` contains the directory with the code being reduced and `src.test` / `src.reduced` are the test/result directories, invoke the script as `dustmite-watch src`.
 
+A more elaborate version of this script, which also works with DustMite's `-j` option, is available [here](https://gist.github.com/CyberShadow/2e8f01895c248111c171e982313bb008).
+
 Command-line options
 --------------------
 
