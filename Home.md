@@ -8,6 +8,9 @@ DustMite will parse the source code into a simple hierarchy, and attempt to shri
 
 The author's [DConf 2014 presentation, "Reducing D Bugs"](https://www.youtube.com/watch?v=5iXRFlKvEY0), covers DustMite (an introduction and thorough tutorial) in the first half.
 
+Who can I install it?
+=====================
+
 Building DustMite from source is very simple, see [[Building DustMite]] for instructions. DustMite is now also included with [DMD](http://dlang.org/download.html) as a compiled binary.
 
 What can it be used for?
