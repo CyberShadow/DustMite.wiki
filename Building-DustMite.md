@@ -1,1 +1,1 @@
-Building DustMite from source should be straightforward given a working D2 compiler, since it has no external dependencies (besides Phobos). Simply run `dmd dustmite.d splitter.d`, or `rdmd --build-only dustmite`.
+Building DustMite from source should be straightforward given a working D2 compiler, since it has no external dependencies (besides Phobos). Simply run `dmd -i dustmite.d`, or `rdmd --build-only dustmite`.
