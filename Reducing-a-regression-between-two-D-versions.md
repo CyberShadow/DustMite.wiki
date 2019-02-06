@@ -7,6 +7,7 @@ Install dvm and the two D versions. Note that if you have a system-wide install 
 Our test script will need to compile and run the program with both D versions. You can't use `dvm use` in a script (it won't affect the script's environment), so we'll source DVM's environment scripts instead.
 
 When using `rdmd`, don't forget to use `--force`, otherwise it may not detect that we're building the program with another compiler version.
+Building and running is split up, to ensure the search is not side-tracked by a different segfault somewhere else (i.e. inside the compiler).
 
 The test script should look something like this:
 
@@ -15,11 +16,13 @@ The test script should look something like this:
 set -e
 
 source ~/.dvm/env/dmd-2.059
-rdmd --force program.d
+rdmd --force --build-only program.d
+./program
 
 source ~/.dvm/env/dmd-2.060
+rdmd --force --build-only program.d
 status=0
-rdmd --force program.d || status=$?
+./program || status=$?
 if [[ $status -eq 139 ]] ; then
     exit 0
 else
