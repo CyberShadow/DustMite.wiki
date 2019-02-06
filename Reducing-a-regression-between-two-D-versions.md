@@ -15,11 +15,11 @@ The test script should look something like this:
 set -e
 
 source ~/.dvm/env/dmd-2.059
-rdmd --force program.d 2>&1 > /dev/null
+rdmd --force program.d
 
 source ~/.dvm/env/dmd-2.060
 set +e
-rdmd --force program.d 2>&1 > /dev/null
+rdmd --force program.d
 if [ $? -eq 139 ]; then
     exit 0
 else
