@@ -18,9 +18,9 @@ source ~/.dvm/env/dmd-2.059
 rdmd --force program.d
 
 source ~/.dvm/env/dmd-2.060
-set +e
-rdmd --force program.d
-if [ $? -eq 139 ]; then
+status=0
+rdmd --force program.d || status=$?
+if [[ $status -eq 139 ]] ; then
     exit 0
 else
     exit 1
