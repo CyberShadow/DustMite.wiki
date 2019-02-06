@@ -1,6 +1,6 @@
 Let's say you have a program that compiles and runs fine on one D version, but segfaults on another.
 
-To start, you'll need to have both D versions installed at the same time. One easy and universal way to do it is to use [dvm](https://bitbucket.org/doob/dvm/).
+To start, you'll need to have both D versions installed at the same time. One easy and universal way to do it is to use [dvm](https://github.com/jacob-carlborg/dvm).
 
 Install dvm and the two D versions. Note that if you have a system-wide install of D, it might conflict with your local ones (the linker may use libphobos2.a from /usr/lib/), so uninstall (or rename the library) if you run into any linking problems.
 
