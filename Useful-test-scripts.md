@@ -5,6 +5,7 @@ POSIX
 * [[Detecting a segfault in DMD itself]]
 * [[Running commands with a timeout]]
 * [[Reducing a regression between two D versions]]
+* [[Reducing a bug with a specific compiler option]]
 
 Windows
 -------
