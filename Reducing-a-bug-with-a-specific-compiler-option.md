@@ -31,7 +31,7 @@ set -e
 
 # Build the program without optimizations.
 # Because -e is set, building is expected to succeed for DustMite to
-# consider the current version a successful reduction.
+# consider the current reduction successful.
 
 rdmd --force --build-only program.d
 
@@ -59,8 +59,8 @@ rdmd --force --build-only -O program.d
 
 if ./program
 then
-    exit 1
+    exit 1 # Program with optimizations succeeded - bad reduction
 else
-    exit 0
+    exit 0 # Program with optimizations failed - good reduction
 fi
 ```
