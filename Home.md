@@ -6,7 +6,7 @@ Reducing C++ code also works [quite](https://github.com/CyberShadow/DustMite/iss
 
 DustMite will parse the source code into a simple hierarchy, and attempt to shrink it by deleting fragments iteratively, as long as the result satisfies a user-specified condition.
 
-The author's [DConf 2014 presentation, "Reducing D Bugs"](https://www.youtube.com/watch?v=5iXRFlKvEY0), covers DustMite (an introduction and thorough tutorial) in the first half.
+The author's [DConf 2014 presentation, "Reducing D Bugs"](https://www.youtube.com/watch?v=1viQK8w6370), covers DustMite (an introduction and thorough tutorial) in the first half.
 
 How to install DustMite?
 ========================
