@@ -41,7 +41,7 @@ How to use it?
 ==============
  
 1. Formulate a condition command, which should exit with a status code of 0 when DustMite is on the right track, and anything else otherwise.
-   * Example: `dmd test.d 2>&1 | grep -qF "Assertion failed"` (make sure you didn't do `set -o pipefail`)
+   * Example: `dmd test.d 2>&1 | grep -F "Assertion failed"` (make sure you didn't do `set -o pipefail`)
    * Your command will be ran from inside the testing directory. You should use relative paths to the files that are being reduced.
    * It is recommended that your test command doesn't print anything to neither stdout nor stderr - this will break the progress indicator.
    * For non-trivial tests, you may want to place the commands in a shell script.
@@ -76,11 +76,12 @@ We need to formulate a command that DustMite will use. This command needs to tes
 
 For our example, we will be running the compiler, redirecting its output, and grepping it for the presence of our particular error message. grep will return a status of 0 if the sought string is encountered in its input, which is the redirected compiler output.
 
-    ~/myproject $ dmd main.d 2>&1 | grep -qF "Internal error"
+    ~/myproject $ dmd main.d 2>&1 | grep -F "Internal error"
+    Internal error: e2ir.c 683
     ~/myproject $ echo $?
     0
 
-The entire test command for our example is: `dmd main.d 2>&1 | grep -qF "Internal error"`.
+The entire test command for our example is: `dmd main.d 2>&1 | grep -F "Internal error"`.
 
 Note that DustMite will first chdir to a temporary, test directory, so any paths in your test command should be relative to your codebase's root (as seen above). It's OK if the test command leaves behind temporary/intermediary files.
 
@@ -104,7 +105,7 @@ You don't need to perform this step if your project directory is already "clean"
 
 It's time to call DustMite, and tell it where the files to reduce are, and which command it should use to check if it's on the right track. Those would be the first and second parameters to `dustmite`, respectively.
 
-    ~ $ dustmite myproject-clean 'dmd main.d 2>&1 | grep -qF "Internal error"'
+    ~ $ dustmite myproject-clean 'dmd main.d 2>&1 | grep -F "Internal error"'
     None => Yes
     ############### ITERATION 0 ################
     ( ... )
