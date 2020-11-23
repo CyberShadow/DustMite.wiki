@@ -4,13 +4,24 @@ The pre-split data is provided as a JSON file instead of the regular dataset. Th
 
 Example:
 
-    dustmite --json dataset.json tester
+```console
+$ dustmite --json dataset.json tester
+```
 
 The archive can also be provided on standard input:
 
-    dustmite --json - tester < dataset.json
+```console
+$ dustmite --json - tester < dataset.json
+```
 
-DustMite can be asked to create a JSON archive of its input data with the `--dump-json` switch. (Of course, with `--json`, the output will be identical to the input archive).
+DustMite can be asked to create a JSON archive of its input data with the `--dump-json` switch:
+
+```console
+$ dustmite --dump-json program.d
+# use program.d.json
+```
+
+(Of course, with `--json`, the output will be identical to the input archive).
 
 
 Format
