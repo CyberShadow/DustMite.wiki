@@ -43,35 +43,35 @@ Node objects have the following structure:
 ```js
 {
 	// If present, indicates that this node represents a file,
-    // and its contents represent that file's contents.
-    // For any path from the root node to any leaf node, 
-    // exactly one node across this path should have a non-empty filename.
+	// and its contents represent that file's contents.
+	// For any path from the root node to any leaf node, 
+	// exactly one node across this path should have a non-empty filename.
 	"filename" : "program.c",
 
 	// Represents data before this node's children.
-    // Must not be set outside a file.
+	// Must not be set outside a file.
 	"head" : "int main() {\n",
 
 	// Array of child nodes.
 	"children" : [
 		{ /* ... node object ... */ },
 		// ...
-    ],
+	],
 
 	// Represents data after this node's children.
-    // Must not be set outside a file.
+	// Must not be set outside a file.
 	"tail" : "}\n",
 
 	// If true, dustmite will not remove this node.
 	"noRemove" : false /* or true */,
 
 	// An arbitrary string which can be used to refer to this node
-    // from another node's dependents.
-    // Labels should be globally unique.
+	// from another node's dependents.
+	// Labels should be globally unique.
 	"label" : "123",
 
 	// An array of labels of nodes that should also be removed 
-    // if this node is removed.
+	// if this node is removed.
 	"dependents" : [ "456" ]
 }
 ```
