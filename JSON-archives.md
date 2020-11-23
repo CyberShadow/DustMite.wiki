@@ -67,7 +67,7 @@ Node objects have the following structure:
 
 	// An arbitrary string which can be used to refer to this node
 	// from another node's dependents.
-	// Labels should be globally unique.
+	// Labels should be unique across the dataset (JSON file).
 	"label" : "123",
 
 	// An array of labels of nodes that should also be removed 
