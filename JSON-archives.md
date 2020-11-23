@@ -1,6 +1,3 @@
-JSON archives
-=============
-
 DustMite supports loading pre-split data instead of splitting it itself. This allows it to reduce file formats that it itself cannot parse, with the parsing being delegated to other programs.
 
 The pre-split data is provided as a JSON file instead of the regular dataset. The `--json` switch instructs DustMite to read the dataset as a JSON archive.
