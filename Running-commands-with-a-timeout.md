@@ -25,7 +25,15 @@ dustmite testdir "timeout -s 0 -k 5s 30s ../testscript.sh"
 ```
 
 ## Windows
-If you have installed Git, the `timeout` command is likely available as `c:\Program Files\Git\usr\bin\timeout.exe`.
+If you have installed Git, the `timeout` command is likely available as `c:\Program Files\Git\usr\bin\timeout.exe`. However, if you are using a batch file to run the compiler and use `timeout` on the batch file, then `timeout` will kill the script when the compiler times out, but the compiler will keep on running nonetheless. So in order to kill the compiler, `timeout` should be part of the script as follows. If you invoke DustMite as
+```
+dustmite testdir ..\testscript.bat
+```
+and `testscript.bat` looked like
 ```bat
-dustmite testdir "\"c:\Program Files\Git\usr\bin\timeout.exe\" -s 0 -k 5s 30s ..\testscript.bat"
+dmd main.d 2>&1 | "c:\Program Files\Git\usr\bin\grep.exe" -F -e "Error: out of memory" -e "Memory allocation failed"
+```
+then the script should become
+```bat
+"c:\Program Files\Git\usr\bin\timeout.exe" -s 0 -k 5s 30s dmd main.d 2>&1 | "c:\Program Files\Git\usr\bin\grep.exe" -F -e "Error: out of memory" -e "Memory allocation failed"
 ```
